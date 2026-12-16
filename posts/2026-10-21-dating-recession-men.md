@@ -2,6 +2,7 @@
 title: The Dating Recession: What It Means for Men Who Want Dates
 description: The dating recession is real: most young singles barely dated last year. Here is what the data says for men, and how to get more dates while others sit out.
 date: 2026-10-21
+updated: 2026-12-16
 slug: dating-recession-men
 keyword: dating recession
 tags: Dating trends, Dating apps, Data
@@ -90,3 +91,17 @@ The hard part about a slow market is that it rewards consistency, and consistenc
 ## The bottom line
 
 The dating recession is real. Most young singles barely dated last year, and the biggest reasons they give are cost, confidence and bad past experiences. For a man with the means and the motivation, that is not a reason to give up. It is a reason to show up. Keep a steady daily rhythm, send specific messages, ask for the date quickly and keep first dates easy. While most men sit this one out, you will have a lot less competition.
+
+## Quick answers
+
+### What is the dating recession?
+
+It is the name of a 2026 report from the Wheatley Institute and the Institute for Family Studies showing that most young singles barely dated in the past year.
+
+### Why are so many men not dating?
+
+The main reasons people give are cost, confidence and bad past experiences. Almost none of them are about not wanting a partner.
+
+### How can a man date more during the dating recession?
+
+Keep a steady daily window for the apps, send specific messages, ask for the date quickly and keep first dates easy. With many men sitting out, consistency faces less competition.

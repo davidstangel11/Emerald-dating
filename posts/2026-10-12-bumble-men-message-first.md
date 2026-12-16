@@ -2,6 +2,7 @@
 title: Bumble Lets Men Message First: How to Write the Opener
 description: Bumble now lets men message first, with one opener and a 72 hour reply window. Here is how men should write that first message so it actually gets a reply.
 date: 2026-10-12
+updated: 2026-12-16
 slug: bumble-men-message-first
 keyword: bumble men message first
 tags: Bumble, Messaging
@@ -108,3 +109,17 @@ Writing a thoughtful opener for every match, on every app, every week, is a real
 ## The bottom line
 
 Bumble letting men message first is a real opportunity, but only for men who treat that one message like it counts. Reference something specific on her profile, keep it short, end with an easy question and send it the day you match. Do that consistently, and you will be the opener she actually answers.
+
+## Quick answers
+
+### Can men message first on Bumble now?
+
+Yes. Bumble ended its women message first rule in 2026. Men can send the opener, but only one message until she replies.
+
+### What should a man's first message on Bumble say?
+
+Reference one specific detail from her photos or prompts, keep it short and end with an easy question. Send it the day you match.
+
+### How fast should you ask for a date on Bumble?
+
+Once she replies and the chat is moving, aim to suggest a date within a handful of messages. Long, aimless threads are where good matches fade.

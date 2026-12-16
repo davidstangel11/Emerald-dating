@@ -14,6 +14,7 @@ tags: Hinge, Dating apps
 """
 import os, re, sys, glob, html, json, datetime, shutil
 import markdown
+from pages import PAGES
 
 SITE = "https://blog.emerald.dating"
 MAIN = "https://emerald.dating"
@@ -24,6 +25,26 @@ PHONE_SHOW = "(407) 718-9695"
 SMS_BODY = "Hi David, I read your blog and want more dates. Can we talk?"
 BOOK = "https://calendar.app.google/fFkwJPWrZwZmasFW9"
 UPWORK = ""
+# Used only in structured data and the About page (entity signals for search and AI assistants).
+UPWORK_PROFILE = "https://www.upwork.com/freelancers/daveangel"
+ORG_ID = MAIN + "/#org"
+PERSON_ID = MAIN + "/#david"
+ORG_LD = {"@type": "Organization", "@id": ORG_ID, "name": "Emerald Dating", "url": MAIN + "/",
+          "logo": SITE + "/og.jpg", "image": SITE + "/og.jpg", "telephone": "+1-407-718-9695",
+          "description": "Premium, fully personalized dating app management for busy men, run by a US-based team.",
+          "slogan": "Stop swiping. Start dating.", "areaServed": ["US", "CA"],
+          "founder": {"@id": PERSON_ID},
+          "knowsAbout": ["Dating app management", "Hinge", "Bumble", "Tinder", "Dating profile optimization", "Online dating for men"],
+          "contactPoint": {"@type": "ContactPoint", "telephone": "+1-407-718-9695", "contactType": "sales", "areaServed": ["US", "CA"], "availableLanguage": "English"},
+          "sameAs": [SITE + "/"]}
+PERSON_LD = {"@type": "Person", "@id": PERSON_ID, "name": "David", "jobTitle": "Founder", "url": SITE + "/about/",
+             "image": SITE + "/david.jpg", "worksFor": {"@id": ORG_ID},
+             "description": "Founder of Emerald Dating. Master's degree in psychology and over 10 years helping men with dating.",
+             "knowsAbout": ["Online dating", "Dating profiles", "Hinge", "Bumble", "Tinder"],
+             "sameAs": [UPWORK_PROFILE]}
+# AI assistants and AI search crawlers we explicitly welcome.
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+           "Perplexity-User", "Google-Extended", "Applebot-Extended", "Amazonbot", "CCBot", "Bingbot", "DuckAssistBot", "meta-externalagent"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 
@@ -52,7 +73,51 @@ def parse(path):
     words = len(re.findall(r"\w+", body))
     meta["minutes"] = max(3, round(words / 230))
     meta["dt"] = datetime.date.fromisoformat(meta["date"])
+    meta["faqs"] = quick_answers(body)
     return meta
+
+
+def plain(md):
+    """Markdown paragraph to plain text (for structured data)."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
+    t = re.sub(r"[*_`]", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def quick_answers(body):
+    """A final '## Quick answers' section with '### Question?' headings becomes FAQ structured data."""
+    m = re.search(r"\n## Quick answers\n(.*?)(?=\n## |\Z)", body, re.S)
+    if not m:
+        return []
+    out = []
+    for chunk in re.split(r"\n### ", "\n" + m.group(1).strip())[1:]:
+        q, _, a = chunk.partition("\n")
+        if q.strip() and a.strip():
+            out.append((plain(q), plain(a)))
+    return out
+
+
+def faq_ld(faqs):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+
+def crumbs(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def graph(*nodes):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [n for n in nodes if n]}) + "</script>"
+
+
+SERVICE_FOR_TAG = {"Hinge": "hinge-management", "Tinder": "tinder-management", "Bumble": "bumble-management", "Profiles": "dating-profile-optimization"}
+
+
+def service_links(tags=()):
+    """Keyword-anchored links to the service pages, most relevant first."""
+    first = [SERVICE_FOR_TAG[t] for t in tags if t in SERVICE_FOR_TAG]
+    order = first + [p["slug"] for p in PAGES if p["slug"] not in first and p["slug"] != "about"]
+    by = {p["slug"]: p for p in PAGES}
+    return " · ".join(f'<a href="{SITE}/{s}/">{esc(by[s]["nav"])}</a>' for s in dict.fromkeys(order))
 
 
 CSS = """
@@ -176,6 +241,10 @@ body{padding-bottom:76px}.top .cta-s{display:none}}
 @media (max-width:760px){.nav a.hide{display:none}.card.feat{padding:26px 22px}.card.feat h2{font-size:25px}.band .hero{padding:44px 20px 40px}.phead .in{padding:40px 20px 34px}}
 @media (max-width:640px){.nav{gap:14px}}
 @media (max-width:640px){h1,.post h1{font-size:31px}.body{font-size:17px}.logo small{display:none}}
+.svc{max-width:1080px;margin:0 auto;padding:26px 20px 0;font-size:14.5px;line-height:1.9;color:var(--soft)}
+.svc a{color:var(--emerald);font-weight:800;text-decoration:none}
+.svc b{color:var(--ink)}
+.sp .body h2{margin-top:34px}
 """
 
 GEM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A57" stroke-width="1.8"><path d="M8 2h8l4 5v10l-4 5H8l-4-5V7z"/><path d="M9.5 6h5l2 2.5v7l-2 2.5h-5l-2-2.5v-7z"/></svg>'
@@ -206,13 +275,14 @@ def page(title, desc, canonical, body, extra_head=""):
 </head><body>
 <header class="top"><div class="in">
 <a class="logo" href="{SITE}/">{GEM_L}<span class="wm">emerald<span>.dating</span></span><small>Blog</small></a>
-<nav class="nav"><a class="hide" href="{MAIN}/">How it works</a><a class="hide" href="{SITE}/pricing/">Pricing</a><a href="{MAIN}/apply">Apply</a><a class="cta-s" href="{sms()}">Text David</a></nav>
+<nav class="nav"><a class="hide" href="{MAIN}/">How it works</a><a class="hide" href="{SITE}/dating-app-management/">Services</a><a class="hide" href="{SITE}/pricing/">Pricing</a><a href="{MAIN}/apply">Apply</a><a class="cta-s" href="{sms()}">Text David</a></nav>
 </div></header>
 {body}
 <footer class="foot"><div class="in">
 <span>© {datetime.date.today().year} Emerald Dating. Done-for-you dating for busy professionals, run by a 100% US-based team.</span>
 <span>Text or call David: <a href="{sms()}">{PHONE_SHOW}</a> · <a href="{BOOK}">Book a call</a>{upwork_link(" · ")}</span>
-<span><a href="{SITE}/pricing/">Pricing</a> · <a href="{MAIN}/">emerald.dating</a> · <a href="{SITE}/">All articles</a> · <a href="{SITE}/feed.xml">RSS</a></span>
+<span>{service_links()}</span>
+<span><a href="{SITE}/about/">About</a> · <a href="{SITE}/pricing/">Pricing</a> · <a href="{MAIN}/">emerald.dating</a> · <a href="{SITE}/">All articles</a> · <a href="{SITE}/feed.xml">RSS</a></span>
 </div></footer>
 <nav class="bar"><a href="{sms()}">Text David</a><a class="alt" href="{BOOK}">Book a call</a></nav>
 </body></html>
@@ -239,7 +309,7 @@ def with_mid(h, slug):
     return "<h2".join(parts)
 
 
-def cta(slug):
+def cta(slug, tags=()):
     up = f'<a class="alt" href="{UPWORK}">Message David on Upwork</a>' if UPWORK else ""
     proof = f'<p class="proof">50+ client reviews on <a href="{UPWORK}">David\'s Upwork profile</a>.</p>' if UPWORK else ""
     return f"""<div class="box">
@@ -247,10 +317,11 @@ def cta(slug):
 <p>Dating profile management, done for you: we optimize your profile, swipe, message your matches and coordinate the date on Hinge, Bumble and Tinder. You just show up.<br><b>Profile results guaranteed: 16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.</b></p>
 <div class="btns"><a href="{sms()}">Text David: {PHONE_SHOW}</a><a class="alt" href="{BOOK}">Book a call</a>{up}</div>
 <p class="tiers">Custom plans built around you · Text David for a quote</p>
+<p class="proof">{service_links(tags)}</p>
 {proof}</div>"""
 
 
-AUTHOR = f"""<div class="author"><img src="{SITE}/david.jpg" alt="David, founder of Emerald Dating" width="76" height="76" loading="lazy"><div><h4>Written by David</h4><p>Founder of Emerald Dating. Master's in psychology, 10+ years helping men date better, and a US-based team that runs Hinge, Bumble and Tinder for busy professionals every day. <a href="{MAIN}/">About Emerald Dating</a></p></div></div>"""
+AUTHOR = f"""<div class="author"><img src="{SITE}/david.jpg" alt="David, founder of Emerald Dating" width="76" height="76" loading="lazy"><div><h4>Written by David</h4><p>Founder of Emerald Dating. Master's in psychology, 10+ years helping men date better, and a US-based team that runs Hinge, Bumble and Tinder for busy professionals every day. <a href="{SITE}/about/">About David and Emerald Dating</a></p></div></div>"""
 
 
 def build():
@@ -268,12 +339,14 @@ def build():
 
     for i, p in enumerate(posts):
         url = f"{SITE}/{p['slug']}/"
-        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
-              "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": url,
-              "author": {"@type": "Person", "name": "David", "url": MAIN},
-              "publisher": {"@type": "Organization", "name": "Emerald Dating", "url": MAIN}}
+        ld = {"@type": "BlogPosting", "@id": url + "#article", "headline": p["title"], "description": p["description"],
+              "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url, "url": url,
+              "image": SITE + "/og.jpg", "inLanguage": "en-US", "articleSection": p["tags"],
+              "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID}}
         if p.get("keyword"):
             ld["keywords"] = p["keyword"]
+        head_ld = graph(ld, PERSON_LD, ORG_LD, crumbs([("Emerald Dating", MAIN + "/"), ("Blog", SITE + "/"), (p["title"], url)]),
+                        faq_ld(p["faqs"]) if p["faqs"] else None)
         others = [o for o in posts if o is not p][:3]
         more = ""
         if others:
@@ -285,13 +358,13 @@ def build():
 </div></header>
 <main class="wrap post"><article>
 <div class="body">{with_mid(p["body_html"], p["slug"])}</div>
-{cta(p["slug"])}
+{cta(p["slug"], p["tags"])}
 {AUTHOR}
 </article>{more}</main>"""
         os.makedirs(os.path.join(OUT, p["slug"]))
         open(os.path.join(OUT, p["slug"], "index.html"), "w", encoding="utf-8").write(
             page(f'{p["title"]} | Emerald Dating', p["description"], url, body,
-                 f'<meta property="og:type" content="article"><script type="application/ld+json">{json.dumps(ld)}</script>'))
+                 f'<meta property="og:type" content="article"><meta property="article:published_time" content="{p["date"]}">' + head_ld))
 
     cards = "".join(f"""<a class="card{' feat' if i == 0 else ''}" href="{SITE}/{p['slug']}/"><div class="meta">{'Latest · ' if i == 0 else ''}{p['dt'].strftime('%b %-d, %Y')} · {p['minutes']} min read</div>
 <h2>{esc(p['title'])}</h2><p>{esc(p['description'])}</p><span class="go">Read the guide →</span></a>""" for i, p in enumerate(posts))
@@ -299,11 +372,14 @@ def build():
 <h1>Dating app advice for busy men</h1>
 <p class="lede">Straight answers on Hinge, Bumble and Tinder, better profiles, better messages and more real dates, from the team that runs dating apps for professionals every day.</p>
 <div class="trust"><span><b>★★★★★</b> Verified Upwork reviews</span><span>100% US-based team</span><span>Profile results guaranteed</span></div></section></div>
+<section class="svc"><b>Done for you:</b> {service_links()} · <a href="{SITE}/about/">About David</a></section>
 <section class="grid">{cards}</section>"""
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
         page("Dating App Advice for Busy Men | Emerald Dating Blog",
              "Hinge, Bumble and Tinder advice for busy men: profile tips, opening messages and how to turn matches into real dates.", f"{SITE}/", idx,
-             '<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://emerald.dating/#org", "name": "Emerald Dating", "url": "https://emerald.dating/", "telephone": "+1-407-718-9695", "description": "Premium, fully personalized dating app management for busy men, run by a US-based team.", "sameAs": ["https://blog.emerald.dating/"]}, {"@type": "Blog", "name": "Emerald Dating Blog", "url": "https://blog.emerald.dating/", "publisher": {"@id": "https://emerald.dating/#org"}}]}</script>'))
+             graph(ORG_LD, PERSON_LD, {"@type": "WebSite", "@id": SITE + "/#website", "name": NAME, "url": SITE + "/", "publisher": {"@id": ORG_ID}},
+                   {"@type": "Blog", "name": NAME, "url": SITE + "/", "publisher": {"@id": ORG_ID},
+                    "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/{p['slug']}/", "datePublished": p["date"]} for p in posts[:10]]})))
     llms = ["# Emerald Dating", "",
             "> Emerald Dating (https://emerald.dating) is a premium, fully personalized dating app management service for busy professional men in the US and Canada. A US-based team led by founder David (10+ years helping men with dating, master's degree in psychology) rebuilds the client's dating profile, runs Hinge, Bumble and Tinder in his voice, messages matches and books dates onto his calendar.", "",
             "- Pricing: custom, built around each client's goals, city, schedule and apps. No public price list.",
@@ -314,6 +390,8 @@ def build():
             "- [Apply](https://emerald.dating/apply): 60 second application",
             "- [Pricing](https://blog.emerald.dating/pricing/): how custom pricing and the guarantee work",
             "- [Terms](https://emerald.dating/terms) and [Privacy](https://emerald.dating/privacy)", "",
+            "## Services", ""] + [f"- [{pg['h1']}]({SITE}/{pg['slug']}/): {pg['desc']}" for pg in PAGES] + ["",
+            "## Common questions", ""] + [f"- {q} {a}" for pg in PAGES if pg["slug"] in ("dating-app-management", "about") for q, a in pg["faqs"]] + ["",
             "## Dating app guides", ""] + [f"- [{p['title']}]({SITE}/{p['slug']}/): {p['description']}" for p in posts]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")
     pricing = f"""<div class="band"><section class="hero"><div class="eyebrow">Emerald Dating pricing</div>
@@ -343,11 +421,34 @@ def build():
         page("Page not found | Emerald Dating Blog", "Page not found.", f"{SITE}/",
              f'<main class="wrap"><h1>Page not found</h1><p class="lede"><a href="{SITE}/">Back to all articles</a></p></main>'))
 
+    for pg in PAGES:
+        url = f"{SITE}/{pg['slug']}/"
+        secs = "".join(f"<h2>{esc(h)}</h2>{b}" for h, b in pg["sections"])
+        faq_html = "<h2>Questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in pg["faqs"])
+        body = f"""<div class="band"><section class="hero"><div class="eyebrow">{esc(pg['eyebrow'])}</div>
+<h1>{esc(pg['h1'])}</h1><p class="lede">{esc(pg['lede'])}</p>
+<div class="trust"><span><b>★★★★★</b> Verified Upwork reviews</span><span>100% US-based team</span><span>Profile results guaranteed</span></div></section></div>
+<main class="wrap sp"><article><div class="body">{secs}{faq_html}</div>
+{cta(pg['slug'])}
+{AUTHOR if pg['slug'] != 'about' else ''}</article></main>"""
+        svc = None
+        if pg["service"]:
+            svc = {"@type": "Service", "@id": url + "#service", "name": pg["h1"], "serviceType": pg["service"], "description": pg["desc"], "url": url,
+                   "provider": {"@id": ORG_ID}, "areaServed": ["US", "CA"], "audience": {"@type": "PeopleAudience", "suggestedGender": "male"}}
+        about = {"@type": "AboutPage", "@id": url, "url": url, "name": pg["title"], "about": {"@id": ORG_ID}} if pg["slug"] == "about" else None
+        os.makedirs(os.path.join(OUT, pg["slug"]), exist_ok=True)
+        open(os.path.join(OUT, pg["slug"], "index.html"), "w", encoding="utf-8").write(
+            page(pg["title"], pg["desc"], url, body,
+                 graph(svc, about, ORG_LD, PERSON_LD, crumbs([("Emerald Dating", MAIN + "/"), (pg["nav"], url)]), faq_ld(pg["faqs"]))))
+
     urls = [f"<url><loc>{SITE}/</loc><lastmod>{posts[0]['date'] if posts else today}</lastmod></url>"]
-    urls += [f"<url><loc>{SITE}/pricing/</loc></url>"]
-    urls += [f"<url><loc>{SITE}/{p['slug']}/</loc><lastmod>{p['date']}</lastmod></url>" for p in posts]
+    urls += [f"<url><loc>{SITE}/pricing/</loc><lastmod>{today}</lastmod></url>"]
+    urls += [f"<url><loc>{SITE}/{pg['slug']}/</loc><lastmod>{today}</lastmod></url>" for pg in PAGES]
+    urls += [f"<url><loc>{SITE}/{p['slug']}/</loc><lastmod>{p.get('updated', p['date'])}</lastmod></url>" for p in posts]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(
+        "User-agent: *\nAllow: /\n\n# AI assistants and AI search are welcome to read and cite this site. See /llms.txt\n"
+        + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS) + f"Sitemap: {SITE}/sitemap.xml\n")
     items = "".join(f"<item><title>{esc(p['title'])}</title><link>{SITE}/{p['slug']}/</link><guid>{SITE}/{p['slug']}/</guid><pubDate>{p['dt'].strftime('%a, %d %b %Y')} 12:00:00 GMT</pubDate><description>{esc(p['description'])}</description></item>" for p in posts[:20])
     open(os.path.join(OUT, "feed.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link><description>Dating app advice for busy men</description>{items}</channel></rss>\n')
     open(os.path.join(OUT, "CNAME"), "w").write("blog.emerald.dating\n")

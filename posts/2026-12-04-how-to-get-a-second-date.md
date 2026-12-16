@@ -2,6 +2,7 @@
 title: How to Get a Second Date: A First Date Playbook for Men
 description: How to get a second date as a busy man: pick the right first date, run a better conversation, end it well and send the follow up text women say they want.
 date: 2026-12-04
+updated: 2026-12-16
 slug: how-to-get-a-second-date
 keyword: how to get a second date
 tags: First dates, Dating tips, Texting
@@ -102,3 +103,17 @@ The bigger lesson is volume: the more good first dates you have, the less pressu
 Getting a second date comes down to a few simple habits: plan a short, thoughtful first date, be curious instead of interviewing her, end on a high note, text the same night or next morning with clear enthusiasm and lock in date two within a few days. Most men skip at least two of those steps, which is exactly why doing all of them stands out.
 
 None of it works without enough good first dates to begin with. That is where we come in at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-a-second-date): **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want help filling your calendar this month, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
+
+## Quick answers
+
+### How do you get a second date?
+
+Plan a short, thoughtful first date, be curious instead of interviewing her, end on a high note, follow up promptly and lock in the second date within a few days.
+
+### When should you text after a first date?
+
+The same night or the next day. A short, specific message that references the date works better than waiting.
+
+### What if she does not reply after a first date?
+
+Sometimes you do everything right and the answer is still no, or silence. That is normal and it is not a verdict on you.

@@ -17,6 +17,9 @@ The blog publishes 3 times a week (Monday, Wednesday, Friday). Each run adds one
 - Use real numbers only from sources you actually opened and checked this run, linked inline. Never invent statistics, studies, quotes or client stories.
 - One natural mention of Emerald Dating near the end with this exact guarantee wording: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** Link to https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=SLUG. In that same closing paragraph, invite the reader to text David directly at (407) 718-9695 or book a quick call at https://calendar.app.google/fFkwJPWrZwZmasFW9 (one sentence, personal tone: he answers himself). The page template already adds a mid-article contact note, a call to action box and a mobile contact bar, so do not add another box.
 - Link to 1 or 2 earlier posts on https://blog.emerald.dating when relevant.
+- End every post with a `## Quick answers` section: three `### Question?` headings, each followed by a one paragraph answer of one to three sentences. Phrase the questions the way people type them into Google or ask an AI assistant, and answer only from what the post itself says. `build.py` turns this section into FAQ structured data.
+- When a post is about one app, add the matching tag (Hinge, Tinder, Bumble) so the template links the right service page. Where it fits naturally, link once to a service page: /dating-app-management/, /hinge-management/, /tinder-management/, /bumble-management/ or /dating-profile-optimization/.
+- If you edit an older post, set `updated: YYYY-MM-DD` in its front matter.
 - House style rules: never use em dashes, en dashes or double hyphens (use commas, periods, colons or parentheses). `build.py` refuses to build if any appear. Do not make claims about anyone's personal attributes. Do not name or disparage real private people.
 
 ## 3. Publish
