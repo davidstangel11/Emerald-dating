@@ -102,7 +102,7 @@ At the end of the week, count one number: dates booked. Matches are only useful 
 
 Tinder in 2026 rewards clear profiles and real intent more than raw swiping. Pick your photos carefully, say what you want, be selective, and move fast once you match. That is how to get more matches on Tinder now, and better ones.
 
-If you would rather hand this off, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-more-matches-on-tinder). We rebuild your profiles and run your apps so you only show up for the dates, with one promise: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk first, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), and I will answer myself.
+If some help with this would be welcome, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-more-matches-on-tinder). We rebuild your profile with you, swipe selectively for your preferences, screen for compatibility and help with a thoughtful first hello. From there the conversation is yours. The profile work comes with one promise: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk first, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), and I will answer myself.
 
 ## Quick answers
 

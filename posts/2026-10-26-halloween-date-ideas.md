@@ -97,9 +97,9 @@ Halloween is a great excuse to update your profile and restart quiet conversatio
 
 If your friend group is going out anyway, Tinder's group feature is worth a look too. We covered how to use it in our guide to [Tinder Group Hangouts](https://blog.emerald.dating/tinder-group-hangouts/).
 
-## If you would rather just show up
+## If the apps are eating your evenings
 
-Planning dates is the fun part. Writing openers, reviving old matches and coordinating schedules across three apps is the part most busy men skip, which is why their weekends stay empty. That is what [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=halloween-date-ideas) handles for you. We rebuild your profile, run your apps and book the dates, so you just show up. **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
+Planning dates is the fun part, and it should stay yours. Sorting through profiles and keeping three apps current is the part most busy men skip, which is why their weekends stay empty. That is where [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=halloween-date-ideas) helps. We rebuild your profile with you, swipe selectively for your preferences, screen for compatibility and help with a thoughtful first hello. From there the conversation is yours. **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
 
 ## The bottom line
 

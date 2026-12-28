@@ -103,7 +103,7 @@ Pew's data shows men over 30 already pay at higher rates than younger users, and
 
 For most men over 30, the best dating app is Hinge, paired with one second app that fits your age and city. Tinder is getting better and still has the largest pool, Bumble is worth testing city by city while it changes owners, and niche apps are a bonus channel, not a plan. Pick two, build strong profiles, track your numbers for two weeks and keep what produces dates.
 
-If you would rather skip the trial and error, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=best-dating-apps-for-men-over-30): we pick the right apps for your city, rebuild your photos and profiles and handle the app work so you only show up for the dates, with one promise: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk it through first, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), and I will answer myself.
+If you would rather skip the trial and error, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=best-dating-apps-for-men-over-30): we help you pick the right apps for your city, rebuild your photos and profile with you, and help with selective swiping and a thoughtful first hello, with one promise on the profile work: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk it through first, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), and I will answer myself.
 
 ## Quick answers
 

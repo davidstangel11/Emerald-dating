@@ -65,11 +65,11 @@ The goal of the chat is a date, not a pen pal. After a few good exchanges, sugge
 
 Set a short daily window for the apps instead of checking them all day. Twenty focused minutes beats two distracted hours.
 
-## When it makes sense to hand it off
+## When it makes sense to get help
 
-Some men read a list like this and think, "I know what to do, I just do not have the time to do it consistently." That is exactly the gap a done-for-you dating service fills.
+Some men read a list like this and think, "I know what to do, I just do not have the time to do it consistently." That is the gap a good dating assistant fills.
 
-At [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=why-men-are-quitting-dating-apps), our US-based team rebuilds your profile, runs your Hinge, Bumble and Tinder, writes every message in your voice and books the dates onto your calendar. You approve your matches and show up. We back it with a simple guarantee: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
+At [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=why-men-are-quitting-dating-apps), our US-based team helps with the repetitive part of Hinge, Bumble and Tinder. We rebuild your profile with you, swipe selectively for your preferences, screen for compatibility and help with a thoughtful first hello. From there the conversation is yours. You spend less time on your phone and more time meeting people in person. We back the profile work with a simple guarantee: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
 
 ## The bottom line
 
@@ -87,4 +87,4 @@ Yes. The men who still get good dates tend to have strong photos and prompts, re
 
 ### Can someone else run my dating apps for me?
 
-Yes. A done-for-you dating service handles the profile, the swiping, the messaging and the scheduling, so the only part left for you is showing up to the date.
+Yes, for the repetitive part. A dating assistant can help with the profile, selective swiping, compatibility screening and a first hello. The conversations and the dates are better kept in your own hands.

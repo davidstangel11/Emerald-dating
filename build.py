@@ -22,7 +22,7 @@ NAME = "Emerald Dating Blog"
 # Contact paths (conversion). Leave UPWORK empty to hide the Upwork button.
 PHONE = "+14077189695"
 PHONE_SHOW = "(407) 718-9695"
-SMS_BODY = "Hi David, I read your blog and want more dates. Can we talk?"
+SMS_BODY = "Hi David, I read your blog and would like some help with dating apps. Can we talk?"
 BOOK = "https://calendar.app.google/fFkwJPWrZwZmasFW9"
 UPWORK = ""
 # Used only in structured data and the About page (entity signals for search and AI assistants).
@@ -31,10 +31,10 @@ ORG_ID = MAIN + "/#org"
 PERSON_ID = MAIN + "/#david"
 ORG_LD = {"@type": "Organization", "@id": ORG_ID, "name": "Emerald Dating", "url": MAIN + "/",
           "logo": SITE + "/og.jpg", "image": SITE + "/og.jpg", "telephone": "+1-407-718-9695",
-          "description": "Premium, fully personalized dating app management for busy men, run by a US-based team.",
-          "slogan": "Stop swiping. Start dating.", "areaServed": ["US", "CA"],
+          "description": "Personalized help with the repetitive part of dating apps for busy men: profile optimization, selective swiping, compatibility screening, a thoughtful first hello and coaching. Clients take over their own conversations early. Run by a US-based team.",
+          "slogan": "Less time on your phone. More time with each other.", "areaServed": ["US", "CA"],
           "founder": {"@id": PERSON_ID},
-          "knowsAbout": ["Dating app management", "Hinge", "Bumble", "Tinder", "Dating profile optimization", "Online dating for men"],
+          "knowsAbout": ["Dating profile optimization", "Dating coaching", "Dating app management", "Hinge", "Bumble", "Tinder", "Online dating for men"],
           "contactPoint": {"@type": "ContactPoint", "telephone": "+1-407-718-9695", "contactType": "sales", "areaServed": ["US", "CA"], "availableLanguage": "English"},
           "sameAs": [SITE + "/"]}
 PERSON_LD = {"@type": "Person", "@id": PERSON_ID, "name": "David", "jobTitle": "Founder", "url": SITE + "/about/",
@@ -279,7 +279,7 @@ def page(title, desc, canonical, body, extra_head=""):
 </div></header>
 {body}
 <footer class="foot"><div class="in">
-<span>© {datetime.date.today().year} Emerald Dating. Done-for-you dating for busy professionals, run by a 100% US-based team.</span>
+<span>© {datetime.date.today().year} Emerald Dating. Less time on your phone, more time with each other. Run by a 100% US-based team.</span>
 <span>Text or call David: <a href="{sms()}">{PHONE_SHOW}</a> · <a href="{BOOK}">Book a call</a>{upwork_link(" · ")}</span>
 <span>{service_links()}</span>
 <span><a href="{SITE}/about/">About</a> · <a href="{SITE}/pricing/">Pricing</a> · <a href="{MAIN}/">emerald.dating</a> · <a href="{SITE}/">All articles</a> · <a href="{SITE}/feed.xml">RSS</a></span>
@@ -299,7 +299,7 @@ def upwork_link(prefix=""):
 
 
 def mid_cta(slug):
-    return f"""<div class="mid"><b>Rather have this done for you?</b> Text David, the founder, at <a href="{sms()}">{PHONE_SHOW}</a> or <a href="{BOOK}">book a quick call</a>. He answers personally.</div>"""
+    return f"""<div class="mid"><b>Would some help with this be welcome?</b> Text David, the founder, at <a href="{sms()}">{PHONE_SHOW}</a> or <a href="{BOOK}">book a quick call</a>. He answers personally.</div>"""
 
 
 def with_mid(h, slug):
@@ -313,15 +313,15 @@ def cta(slug, tags=()):
     up = f'<a class="alt" href="{UPWORK}">Message David on Upwork</a>' if UPWORK else ""
     proof = f'<p class="proof">50+ client reviews on <a href="{UPWORK}">David\'s Upwork profile</a>.</p>' if UPWORK else ""
     return f"""<div class="box">
-<h3>Want more dates without the app grind?</h3>
-<p>Dating profile management, done for you: we optimize your profile, swipe, message your matches and coordinate the date on Hinge, Bumble and Tinder. You just show up.<br><b>Profile results guaranteed: 16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.</b></p>
+<h3>Less time on your phone. More time with someone across the table.</h3>
+<p>We help with the repetitive part of Hinge, Bumble and Tinder: your profile, selective swiping, compatibility screening and a thoughtful first hello. You take the conversation from there and make it your own.<br><b>Profile results guaranteed: 16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.</b></p>
 <div class="btns"><a href="{sms()}">Text David: {PHONE_SHOW}</a><a class="alt" href="{BOOK}">Book a call</a>{up}</div>
 <p class="tiers">Custom plans built around you · Text David for a quote</p>
 <p class="proof">{service_links(tags)}</p>
 {proof}</div>"""
 
 
-AUTHOR = f"""<div class="author"><img src="{SITE}/david.jpg" alt="David, founder of Emerald Dating" width="76" height="76" loading="lazy"><div><h4>Written by David</h4><p>Founder of Emerald Dating. Master's in psychology, 10+ years helping men date better, and a US-based team that runs Hinge, Bumble and Tinder for busy professionals every day. <a href="{SITE}/about/">About David and Emerald Dating</a></p></div></div>"""
+AUTHOR = f"""<div class="author"><img src="{SITE}/david.jpg" alt="David, founder of Emerald Dating" width="76" height="76" loading="lazy"><div><h4>Written by David</h4><p>Founder of Emerald Dating. Master's in psychology, 10+ years helping men date better, and a US-based team that helps busy professionals spend less time on dating apps and more time meeting people in person. <a href="{SITE}/about/">About David and Emerald Dating</a></p></div></div>"""
 
 
 def build():
@@ -370,23 +370,25 @@ def build():
 <h2>{esc(p['title'])}</h2><p>{esc(p['description'])}</p><span class="go">Read the guide →</span></a>""" for i, p in enumerate(posts))
     idx = f"""<div class="band"><section class="hero"><div class="eyebrow">The Emerald Dating Blog</div>
 <h1>Dating app advice for busy men</h1>
-<p class="lede">Straight answers on Hinge, Bumble and Tinder, better profiles, better messages and more real dates, from the team that runs dating apps for professionals every day.</p>
+<p class="lede">Straight answers on Hinge, Bumble and Tinder, better profiles, better conversations and more time meeting people in person, from a team that helps busy professionals with dating apps every day.</p>
 <div class="trust"><span><b>★★★★★</b> Verified Upwork reviews</span><span>100% US-based team</span><span>Profile results guaranteed</span></div></section></div>
-<section class="svc"><b>Done for you:</b> {service_links()} · <a href="{SITE}/about/">About David</a></section>
+<section class="svc"><b>How we help:</b> {service_links()} · <a href="{SITE}/about/">About David</a></section>
 <section class="grid">{cards}</section>"""
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
         page("Dating App Advice for Busy Men | Emerald Dating Blog",
-             "Hinge, Bumble and Tinder advice for busy men: profile tips, opening messages and how to turn matches into real dates.", f"{SITE}/", idx,
+             "Hinge, Bumble and Tinder advice for busy men: profile tips, opening messages and how to spend less time on apps and more time meeting people in person.", f"{SITE}/", idx,
              graph(ORG_LD, PERSON_LD, {"@type": "WebSite", "@id": SITE + "/#website", "name": NAME, "url": SITE + "/", "publisher": {"@id": ORG_ID}},
                    {"@type": "Blog", "name": NAME, "url": SITE + "/", "publisher": {"@id": ORG_ID},
                     "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/{p['slug']}/", "datePublished": p["date"]} for p in posts[:10]]})))
     llms = ["# Emerald Dating", "",
-            "> Emerald Dating (https://emerald.dating) is a premium, fully personalized dating app management service for busy professional men in the US and Canada. A US-based team led by founder David (10+ years helping men with dating, master's degree in psychology) rebuilds the client's dating profile, runs Hinge, Bumble and Tinder in his voice, messages matches and books dates onto his calendar.", "",
+            "> Emerald Dating (https://emerald.dating) helps busy professional men in the US and Canada spend less time on dating apps and more time meeting people in person. A US-based team led by founder David (10+ years helping men with dating, master's degree in psychology) helps with the repetitive part of Hinge, Bumble and Tinder: personalized profile optimization, photo selection, an authentic bio and prompts, selective swiping based on the client's preferences, compatibility screening, a simple and respectful first introduction, and dating strategy and coaching. Clients take over their own conversations early and plan their own dates. Emerald Dating does not manage entire conversations, does not plan or book dates, and is not a matchmaking agency.", "",
             "- Pricing: custom, built around each client's goals, city, schedule and apps. No public price list.",
-            "- Guarantee: profile results guarantee. When Emerald Dating rebuilds a client's profile, he gets 16+ new quality matches in his first 7 days, or his money back. Clients whose profiles already perform well can hire the concierge for time savings without a guarantee.",
+            "- Guarantee: profile results guarantee. When Emerald Dating rebuilds a client's profile, he gets 16+ new quality matches in his first 7 days, or his money back. Clients whose profiles already perform well can get help with swiping, screening and introductions without a guarantee.",
+            "- What clients do themselves: their conversations after the first hello, and every date. Emerald Dating offers coaching and feedback along the way.",
+            "- Mission: David, the founder, believes that someone's ability to use a dating app says very little about his ability to be a wonderful partner. The aim is to make meeting someone a little easier, a little less overwhelming and a little more personal.",
             "- Contact: text or call David at +1 (407) 718-9695, or apply at https://emerald.dating/apply", "",
             "## Key pages", "",
-            "- [Home](https://emerald.dating/): what the service does and how it works",
+            "- [Home](https://emerald.dating/): what the service helps with and how it works",
             "- [Apply](https://emerald.dating/apply): 60 second application",
             "- [Pricing](https://blog.emerald.dating/pricing/): how custom pricing and the guarantee work",
             "- [Terms](https://emerald.dating/terms) and [Privacy](https://emerald.dating/privacy)", "",
@@ -396,26 +398,26 @@ def build():
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")
     pricing = f"""<div class="band"><section class="hero"><div class="eyebrow">Emerald Dating pricing</div>
 <h1>Pricing built around you</h1>
-<p class="lede">Emerald Dating is a premium, fully personalized dating service for busy men. No two clients get the same plan, so there is no one-size price. Text David, tell him what you want, and he will build your plan and quote, usually the same day.</p></section></div>
+<p class="lede">Emerald Dating is a personal service, and no two clients need the same help, so there is no one-size price. Text David, tell him what you want, and he will build your plan and quote, usually the same day.</p></section></div>
 <section class="pr">
-<div class="plan hot"><span class="tag">Most clients</span><h2>Full concierge</h2><div class="price">Custom</div><p>We run your dating life end to end.</p>
-<ul><li>Profile rebuilt around your type</li><li>Daily swiping and messaging in your voice</li><li>Dates booked onto your calendar</li><li>A US-based team on your account</li></ul><a href="{sms()}">Text David for your plan</a></div>
-<div class="plan"><h2>Profile rebuild</h2><div class="price">Custom</div><p>Fix the profile, then run it yourself.</p>
-<ul><li>Best photos picked and ordered</li><li>Prompts and bio rewritten</li><li>App settings tuned</li></ul><a class="alt" href="{sms()}">Text David for a quote</a></div>
+<div class="plan hot"><span class="tag">Most clients</span><h2>Ongoing assistance</h2><div class="price">Custom</div><p>Help with the repetitive part. The conversations stay yours.</p>
+<ul><li>Profile rebuilt with you, in your words</li><li>Selective swiping for your preferences</li><li>Compatibility screening</li><li>A thoughtful first hello, then you take over</li><li>Strategy, coaching and ongoing feedback</li></ul><a href="{sms()}">Text David for your plan</a></div>
+<div class="plan"><h2>Profile rebuild</h2><div class="price">Custom</div><p>We rebuild the profile. You take it from there.</p>
+<ul><li>Your best photos chosen and ordered</li><li>An authentic bio and prompts</li><li>App settings tuned</li></ul><a class="alt" href="{sms()}">Text David for a quote</a></div>
 </section>
 <section class="cmp"><h2>What shapes your plan</h2>
-<p>Which apps you want us to run, how much of the swiping, messaging and scheduling you want handed off, your city and schedule, and whether your profile needs a rebuild or is already performing.</p>
+<p>Which apps you use, how much help you want with swiping, screening and introductions, how much coaching you would like, your city and schedule, and whether your profile needs a rebuild or is already performing.</p>
 <h2>Our guarantee</h2>
-<p><b>Profile results guaranteed: 16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.</b> Already doing well on the apps and just short on time? Then you don't need a guarantee, you need your time back, and our concierge takes over the work so you just show up. Guarantee conditions apply, see our <a href="{MAIN}/terms">Terms</a>. Individual results vary.</p>
+<p><b>Profile results guaranteed: 16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.</b> Already doing well on the apps and just short on time? Then you don't need a guarantee, you need your time back, and we help with the swiping and screening so your attention goes to real conversations. Guarantee conditions apply, see our <a href="{MAIN}/terms">Terms</a>. Individual results vary.</p>
 <h2>Questions</h2>
-<h3>How much does Emerald Dating cost?</h3><p>Pricing is custom. Your plan is built around your goals, your city, your schedule and the apps you want us to run, so there is no one-size price. Text David and he will put together your plan and quote, usually the same day.</p><h3>How does the guarantee work?</h3><p>Our guarantee covers the part we control: your profile. When we rebuild your profile, you get 16+ new quality matches in your first 7 days, or your money back. If your profile already performs well and you mainly want us to take over the swiping, messaging and scheduling, there is nothing to fix, so the guarantee is not needed and we tell you that before you start.</p><h3>Who works on my account?</h3><p>A small, US-based team led by David, the founder, who has helped men with dating for over 10 years and holds a master's degree in psychology. No overseas outsourcing and no bots.</p><h3>Is it confidential?</h3><p>Yes. Your apps, matches and conversations stay private, and we never share your information. Full details are in our Privacy Policy.</p>
-<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{"@type": "Question", "name": "How much does Emerald Dating cost?", "acceptedAnswer": {{"@type": "Answer", "text": "Pricing is custom. Your plan is built around your goals, your city, your schedule and the apps you want us to run, so there is no one-size price. Text David and he will put together your plan and quote, usually the same day."}}}}, {{"@type": "Question", "name": "How does the guarantee work?", "acceptedAnswer": {{"@type": "Answer", "text": "Our guarantee covers the part we control: your profile. When we rebuild your profile, you get 16+ new quality matches in your first 7 days, or your money back. If your profile already performs well and you mainly want us to take over the swiping, messaging and scheduling, there is nothing to fix, so the guarantee is not needed and we tell you that before you start."}}}}, {{"@type": "Question", "name": "Who works on my account?", "acceptedAnswer": {{"@type": "Answer", "text": "A small, US-based team led by David, the founder, who has helped men with dating for over 10 years and holds a master's degree in psychology. No overseas outsourcing and no bots."}}}}, {{"@type": "Question", "name": "Is it confidential?", "acceptedAnswer": {{"@type": "Answer", "text": "Yes. Your apps, matches and conversations stay private, and we never share your information. Full details are in our Privacy Policy."}}}}]}}</script>
+<h3>How much does Emerald Dating cost?</h3><p>Pricing is custom. Your plan is built around your goals, your city, your schedule and the help you want, so there is no one-size price. Text David and he will put together your plan and quote, usually the same day.</p><h3>How does the guarantee work?</h3><p>Our guarantee covers the part we control: your profile. When we rebuild your profile, you get 16+ new quality matches in your first 7 days, or your money back. If your profile already performs well and you mainly want help with the swiping and screening, there is nothing to fix, so the guarantee is not needed and we tell you that before you start.</p><h3>Who works on my account?</h3><p>A small, US-based team led by David, the founder, who has helped men with dating for over 10 years and holds a master's degree in psychology. No overseas outsourcing and no bots.</p><h3>Do you handle my conversations or plan my dates?</h3><p>No. We help with a simple, respectful first hello, and you take over the conversation from there. You get to know your matches yourself and make your own plans, with coaching from us whenever you want it.</p><h3>Is it confidential?</h3><p>Yes. Your apps, matches and conversations stay private, and we never share your information. Full details are in our Privacy Policy.</p>
+<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{"@type": "Question", "name": "How much does Emerald Dating cost?", "acceptedAnswer": {{"@type": "Answer", "text": "Pricing is custom. Your plan is built around your goals, your city, your schedule and the help you want, so there is no one-size price. Text David and he will put together your plan and quote, usually the same day."}}}}, {{"@type": "Question", "name": "How does the guarantee work?", "acceptedAnswer": {{"@type": "Answer", "text": "Our guarantee covers the part we control: your profile. When we rebuild your profile, you get 16+ new quality matches in your first 7 days, or your money back. If your profile already performs well and you mainly want help with the swiping and screening, there is nothing to fix, so the guarantee is not needed and we tell you that before you start."}}}}, {{"@type": "Question", "name": "Who works on my account?", "acceptedAnswer": {{"@type": "Answer", "text": "A small, US-based team led by David, the founder, who has helped men with dating for over 10 years and holds a master's degree in psychology. No overseas outsourcing and no bots."}}}}, {{"@type": "Question", "name": "Is it confidential?", "acceptedAnswer": {{"@type": "Answer", "text": "Yes. Your apps, matches and conversations stay private, and we never share your information. Full details are in our Privacy Policy."}}}}, {{"@type": "Question", "name": "Does Emerald Dating handle my conversations or plan my dates?", "acceptedAnswer": {{"@type": "Answer", "text": "No. Emerald Dating helps with a simple, respectful first hello, and you take over the conversation from there. You get to know your matches yourself and make your own plans, with coaching whenever you want it."}}}}]}}</script>
 </section>
 <main class="wrap" style="padding-top:10px">{cta("pricing")}</main>"""
     os.makedirs(os.path.join(OUT, "pricing"), exist_ok=True)
     open(os.path.join(OUT, "pricing", "index.html"), "w", encoding="utf-8").write(
-        page("Pricing: Personalized Dating App Management | Emerald Dating",
-             "Emerald Dating pricing is custom: a personalized plan for dating app management or a profile rebuild. Profile results guaranteed. Text David for a quote.",
+        page("Pricing: Personalized Dating App Help | Emerald Dating",
+             "Emerald Dating pricing is custom: a personal plan for ongoing dating app assistance or a profile rebuild. Profile results guaranteed. Text David for a quote.",
              f"{SITE}/pricing/", pricing))
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
         page("Page not found | Emerald Dating Blog", "Page not found.", f"{SITE}/",

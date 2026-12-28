@@ -98,9 +98,9 @@ If you are busy, here is a way to use AI that keeps you in control:
 
 That is it. The goal is fewer hours on the apps and more evenings out, not a better chatbot.
 
-## When to hand it off entirely
+## When a real person can help
 
-Even with AI, running three apps well still takes consistent time every day. If you would rather not do it at all, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=using-ai-for-dating-apps). Real people on our team rebuild your profiles, run your Hinge, Bumble and Tinder, write the messages in your voice and book the dates. **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
+Even with AI, running three apps well still takes consistent time every day. If you would like a real person to help with the repetitive part, that is what we do at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=using-ai-for-dating-apps). Real people on our team rebuild your profile with you, swipe selectively for your preferences, screen for compatibility and help with a thoughtful first hello. The conversations stay yours, in your own words. **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.**
 
 ## The bottom line
 
@@ -118,4 +118,4 @@ When it runs your conversations, fakes your photos or invents your life. Pasted 
 
 ### Can AI replace a dating assistant?
 
-Not really. AI can draft, but running several apps well still takes consistent daily judgment and follow through. A human-run service handles that work for you.
+Not really. AI can draft, but choosing photos, screening for compatibility and writing a first hello that sounds like a person still take human judgment. A good assistant helps with that part and leaves the conversations to you.

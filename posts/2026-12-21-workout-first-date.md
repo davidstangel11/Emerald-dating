@@ -99,7 +99,7 @@ Timing helps too. January is the busiest stretch of the year on the apps, as we 
 
 Workout first dates are not a gimmick. Apps are building features around them, nearly half of people in a large Strava survey are open to one, and they fit a busy man's calendar better than another late night drink. Keep it light, give her an easy alternative, end with coffee and let the activity do the heavy lifting on conversation.
 
-If you would rather spend your time on the dates than on the apps, that is what we handle at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=workout-first-date), through our [dating app management](https://blog.emerald.dating/dating-app-management/) service: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk through how to set up your profile for more active dates, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
+If you would rather spend your time on the dates than on the apps, that is what we help with at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=workout-first-date), through our [dating app management](https://blog.emerald.dating/dating-app-management/) service: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk through how to set up your profile for more active dates, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
 
 ## Quick answers
 

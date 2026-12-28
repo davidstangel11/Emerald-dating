@@ -93,7 +93,7 @@ Fix your profile first if:
 
 A matchmaker for men can be worth it if you want a serious relationship, need real privacy and are comfortable paying a lot for a small number of screened introductions. But demand is rising and so are prices, and a matchmaker will not fix a weak first impression. For most busy men, the faster and cheaper first step is to get a strong profile working on the apps, then decide whether you still need more.
 
-That first step is exactly what we handle at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=matchmaker-for-men) with our [dating app management](https://blog.emerald.dating/dating-app-management/) service: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you are weighing a matchmaker against the apps, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
+That first step is what we help with at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=matchmaker-for-men) with our [dating app management](https://blog.emerald.dating/dating-app-management/) service: **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you are weighing a matchmaker against the apps, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
 
 ## Quick answers
 

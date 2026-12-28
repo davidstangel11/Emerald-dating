@@ -102,7 +102,7 @@ The bigger lesson is volume: the more good first dates you have, the less pressu
 
 Getting a second date comes down to a few simple habits: plan a short, thoughtful first date, be curious instead of interviewing her, end on a high note, text the same night or next morning with clear enthusiasm and lock in date two within a few days. Most men skip at least two of those steps, which is exactly why doing all of them stands out.
 
-None of it works without enough good first dates to begin with. That is where we come in at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-a-second-date): **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want help filling your calendar this month, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
+None of it works without enough good first dates to begin with. That is where we come in at [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-a-second-date): **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you would like help with your profile this month, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), I answer every message myself.
 
 ## Quick answers
 
