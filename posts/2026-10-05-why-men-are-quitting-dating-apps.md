@@ -10,7 +10,7 @@ tags: Dating apps, Hinge
 
 If you have deleted Hinge at least once this year, you are not alone. "Dating app burnout" is one of the biggest dating conversations of 2026, and more men than ever are searching for why the apps stopped working for them. The reason is simple: for most men, the apps take a lot of time and give very little back.
 
-I have helped men with dating for over ten years, and today my team runs dating apps for busy professionals every day. Here is what is really going on, and what actually works if you still want to meet someone.
+I have helped men with dating for over ten years, and today my team helps busy professionals spend less time on dating apps and more time meeting people in person. Here is what is really going on, and what actually works if you still want to meet someone.
 
 ## The numbers behind the burnout
 

@@ -87,7 +87,7 @@ If you get ghosted now and then, that is normal. If most of your conversations d
 
 Fix one thing at a time for two weeks and watch what changes. This kind of small testing is how men cut their app time in half and still get more dates.
 
-## When you'd rather not manage the inbox yourself
+## When the apps take more time than you have
 
 Replying within 24 hours, writing specific openers and moving every chat to a plan is simple, but it is not easy when you work 60 hour weeks. The conversations should stay yours, but the work around them does not have to. That is where [Emerald Dating](https://emerald.dating/?utm_source=blog&utm_medium=article&utm_campaign=getting-ghosted-on-dating-apps) helps busy men: we rebuild your profile, swipe selectively, screen for compatibility and coach you on keeping your own conversations moving. **16+ new quality matches in your first 7 days after we rebuild your profile, or your money back.** If you want to talk it through, text me directly at (407) 718-9695 or [book a quick call](https://calendar.app.google/fFkwJPWrZwZmasFW9), and I'll answer myself.
 
